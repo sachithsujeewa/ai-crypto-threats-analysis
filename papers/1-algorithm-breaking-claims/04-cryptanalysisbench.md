@@ -25,3 +25,9 @@ Headlines claiming 'AI breaks encryption' are wrong: successes are on eliminated
 ## Mitigations cited
 - Use the benchmark to stress-test new/candidate schemes before deployment.
 - Stick to well-analysed standardized primitives (AES, ChaCha20, ML-KEM, ML-DSA) rather than niche/custom designs.
+
+## Update 2026-12-10
+
+- **Venue:** presented at NeurIPS 2026 (poster, 8 Dec 2026) ([NeurIPS](https://neurips.cc/virtual/2026/poster/139647)). arXiv is still v2 (29 Jul 2026).
+- **Extended by:** [MiniMax, "Practical cryptanalysis with MiniMax's latest Internal Model", 20 Nov 2026](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model). Using CryptanalysisBench's Tier 2 (schemes with no known practical attacks), MiniMax's internal model reported first practical breaks of Waterfall-256, Blender-256, LOCKER and ROLLO-I, new attacks on COLM and SBC-VOLE, and 55 previously unsolved TII McEliece challenge keys. Other later AI-cryptanalysis results: [Wishful Cryptanalysis (arXiv:2611.27729), 20 Nov 2026](https://arxiv.org/abs/2611.27729), [MechCrypto (ePrint 2026/3050), 27 Nov 2026](https://eprint.iacr.org/2026/3050), and [Meta on AEGIS-128L, 2 Dec 2026](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/).
+- **Framing:** see the Layer 1 qualification of 2026-12-10 in the [README](../../README.md#taxonomy-five-layers). There is still no published practical break of full-strength standards, but the [OpenAI and Anthropic joint statement, 5 Dec 2026](https://openai.com/index/joint-statement-recent-advances-cryptography/) acknowledges undisclosed mathematical weaknesses found by unreleased models.

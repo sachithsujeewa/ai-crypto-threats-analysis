@@ -2,7 +2,7 @@
 
 A curated, maintained knowledge base of recently published research and articles on how new large language models (LLMs) and other AI/deep-learning techniques affect the security of encryption algorithms and cryptographic implementations.
 
-**Compiled:** 9 December 2026. **Window:** roughly December 2025 to December 2026, plus a few slightly older items marked as context. **Restructured as a knowledge base:** 10 December 2026.
+**Compiled:** 9 December 2026. **Window:** roughly December 2025 to December 2026, plus a few slightly older items marked as context. **Restructured as a knowledge base:** 10 December 2026. **Last reviewed:** 2026-12-10 (60-day review of 10 Oct – 10 Dec 2026). **Watchlist:** 19 reviewed items from that review (18 in-window + the 28 Jul 2026 HAWK gap), logged in [WATCHLIST.md](WATCHLIST.md) and not yet summary files; paper summaries remain 18.
 
 ## Start here
 
@@ -21,19 +21,21 @@ All eighteen summaries are filed by the layer where the risk (or the defence) li
 
 | Layer | Folder | Papers | Verdict |
 |---|---|---|---|
-| 1. Algorithm-breaking claims | [papers/1-algorithm-breaking-claims/](papers/1-algorithm-breaking-claims/) | 4, 15, 16 | Bluff or negligible for production crypto |
+| 1. Algorithm-breaking claims | [papers/1-algorithm-breaking-claims/](papers/1-algorithm-breaking-claims/) | 4, 15, 16 | Bluff or negligible for production crypto *in anything published*; see the 2026-12-10 qualification below |
 | 2. Implementation and memory-safety bugs | [papers/2-implementation-memory-safety/](papers/2-implementation-memory-safety/) | 1, 2, 3, 5 | Real, high risk |
 | 3. Side-channel and physical attacks on post-quantum crypto | [papers/3-pqc-side-channels/](papers/3-pqc-side-channels/) | 8, 9, 10, 11 | Real, needs physical access and unprotected code |
 | 4. AI-written crypto code flaws | [papers/4-ai-written-crypto-flaws/](papers/4-ai-written-crypto-flaws/) | 13, 14 | Real, common risk |
 | 5. Defender-side mitigations | [papers/5-defender-mitigations/](papers/5-defender-mitigations/) | 6, 7, 12, 17, 18 | Defences |
 
-### Layer 1: Algorithm-breaking claims (bluff or negligible)
+### Layer 1: Algorithm-breaking claims (bluff or negligible in anything published; qualified 2026-12-10)
 
 | # | Title | Date | Threat | Tag | Summary |
 |---|---|---|---|---|---|
 | 4 | [CryptanalysisBench: Can LLMs do Cryptanalysis?](https://arxiv.org/abs/2607.18538) | 2026-07-20 | Medium | Real for weak designs; bluff as "AI breaks encryption" | [04](papers/1-algorithm-breaking-claims/04-cryptanalysisbench.md) |
 | 15 | [Benchmarking Attacks on Learning with Errors](https://arxiv.org/abs/2408.00882) | arXiv 2024-08-01; IEEE S&P 2025 | Low | Bluff | [15](papers/1-algorithm-breaking-claims/15-meta-salsa-lwe-benchmark.md) |
 | 16 | ['Chinese researchers break RSA with a D-Wave quantum computer' (hype case study)](https://arstechnica.com/information-technology/2024/10/the-sad-bizarre-tale-of-hype-fueling-fears-that-modern-cryptography-is-dead/) | 2024-10 | Low | Bluff | [16](papers/1-algorithm-breaking-claims/16-dwave-rsa-hype.md) |
+
+> **Update 2026-12-10, Layer 1 verdict qualified:** No *published* work shows AI breaking full-strength AES, ChaCha20, RSA-2048, ECC, ML-KEM or ML-DSA, so "AI broke the algorithm" headlines remain bluffs. However, the [OpenAI and Anthropic joint statement, 5 Dec 2026](https://openai.com/index/joint-statement-recent-advances-cryptography/) says that, while testing unreleased models, researchers at the two labs "separately found weaknesses in some of the cryptography that protects the internet". It says the weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards, are not an immediate threat, and are unrelated to Anthropic's lattice papers. The labs are not publishing methods or timelines. [Decrypt, reporting The New York Times, 8 Dec 2026](https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report) reports that the undisclosed finding involves elliptic-curve cryptography, with one source saying it appeared to affect only a weaker version. No technical details are public, so this is an officially acknowledged, undisclosed finding, not a demonstrated break. Separately, the [Anthropic lattice papers, 30 Nov 2026](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) describe an AI-discovered quantum algorithm for some structured-lattice problems. The [CIRG assessment, 30 Nov 2026](https://cirg.org/statements/1/) calls it "galactic" at ML-KEM/ML-DSA parameters, and Anthropic says it lowers long-term confidence in structured lattices. It is a theoretical long-term concern, not a practical break. See [WATCHLIST.md](WATCHLIST.md) (60-day review).
 
 ### Layer 2: Implementation and memory-safety bugs (real, high risk)
 
@@ -77,14 +79,15 @@ Distilled findings for each layer, with sources, are in [KNOWLEDGE_BASE.md](KNOW
 ### Real concerns
 1. **AI is becoming the main finder of crypto-library bugs.** AISLE reported 13 of 14 OpenSSL zero-days for 2025, including CVE-2025-9231 (an SM2 timing side channel on 64-bit ARM) and CVE-2025-15467 (a High-severity CMS parsing overflow). Anthropic's red team has reported 5,279 vulnerabilities across 718 open-source projects (as of 5 Dec 2026).
 2. **Exploit speed.** Mythos Preview built working exploits for 8 of 18 recent Firefox patches and 8 full SYSTEM chains from 21 Windows kernel patches. Slow patching of TLS/VPN/crypto components is now much riskier.
-3. **LLM cryptanalysis is real and getting better.** Models broke 65-86% of known-broken schemes in CryptanalysisBench and found new results (a SpoC AEAD key recovery, an error in KINDI's CCA proof). Custom, niche or "roll-your-own" designs are the first to fall.
+3. **LLM cryptanalysis is real and getting better.** Models broke 65-86% of known-broken schemes in CryptanalysisBench and found new results (a SpoC AEAD key recovery, an error in KINDI's CCA proof). Custom, niche or "roll-your-own" designs are the first to fall. Later, [MiniMax, 20 Nov 2026](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model) reported first practical breaks of further NIST candidates (Waterfall, Blender, LOCKER, ROLLO-I) and new attacks on COLM and SBC-VOLE. [Anthropic, 28 Jul 2026](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) reported an improved attack on the HAWK signature candidate, which was withdrawn from NIST's additional-signatures process on 29 Jul 2026.
 4. **Deep-learning side channels on PQC.** 7-19 traces for full key recovery against unprotected Kyber/Saber/NTRU polynomial multiplication; single-trace ML-KEM message recovery with cross-device transfer.
 5. **AI-written crypto is a growing attack surface.** 57% of compiled LLM-generated Rust AES-GCM/ChaCha20-Poly1305 samples had vulnerabilities (nonce reuse among them).
+6. **Undisclosed, officially acknowledged AI-found weaknesses in deployed cryptography.** The [OpenAI and Anthropic joint statement, 5 Dec 2026](https://openai.com/index/joint-statement-recent-advances-cryptography/) confirms undisclosed mathematical weaknesses in "some of the cryptography that protects the internet", and the [ONCD/NSA/CISA joint statement, 2 Dec 2026](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) says frontier AI companies "disclosed discoveries that impact the security of some cryptography currently in use" that "do not present an immediate and widespread threat". [Decrypt, reporting The New York Times, 8 Dec 2026](https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report) reports the finding concerns elliptic-curve cryptography. No technical details are public.
 
 ### Bluffs / overstated claims
 1. **"AI broke AES/RSA."** No. CryptanalysisBench's AES successes are on round-reduced variants. The 7-round AES and 7-round ChaCha challenge tasks were not solved, and the best known attacks on those reduced variants are still around 2^97 to 2^128 operations.
 2. **"Quantum (or quantum + AI) already broke RSA."** The 2024 D-Wave papers factored 22-bit (direct) and up to 50-bit (hybrid) numbers. RSA-2048 is unaffected. D-Wave itself said there was no fundamental breakthrough.
-3. **"ML breaks lattice crypto."** SALSA-style ML attacks recover only unrealistically sparse LWE secrets. Standard ML-KEM parameters are not affected.
+3. **"ML breaks lattice crypto."** SALSA-style ML attacks recover only unrealistically sparse LWE secrets. Standard ML-KEM parameters are not affected. The [Anthropic lattice papers, 30 Nov 2026](https://github.com/anthropics/formal-math/blob/main/lattices/README.md) are a different, theoretical result: a quantum algorithm that the [CIRG assessment, 30 Nov 2026](https://cirg.org/statements/1/) says costs "vastly more computation than the best previously known attacks" at NIST parameters. It is not practical for ML-KEM/ML-DSA, but it lowers long-term confidence in structured lattices.
 4. **"Single-trace attacks break ML-KEM."** Only against *unmasked* embedded implementations, by an attacker with physical access to the device. They break the implementation, not the algorithm.
 5. **"An AI found 12/12 bugs" vs. official credit.** The results are real, but OpenSSL credits named human researchers, most of the bugs were Low severity, and one was co-found by an outside human. Read vendor claims together with the advisories.
 

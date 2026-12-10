@@ -25,3 +25,9 @@ OpenSSL's advisories credit human researchers and never mention AI; one CVE was 
 - Keep OpenSSL/BoringSSL etc. patched promptly.
 - Constant-time code review for platform-specific arithmetic (the SM2/ARM bug).
 - Parse untrusted CMS/PKCS#12 input defensively; memory-safe languages where possible.
+
+## Update 2026-12-10
+
+- OpenSSL's [1 Dec 2026 security advisory](https://openssl-library.org/news/secadv/20261201.txt) credits "Anthropic's OSS Scanner" (reported 15 Oct 2026) with CVE-2026-120665, an ECH server-name verification bypass rated Moderate. "Igor Morgenstern and Khaled Suliman (Aisle Research)" reported the same CVE independently on 19 Oct 2026. The same advisory credits Anthropic's OSS Scanner (19 Oct 2026) with CVE-2026-123780 (unbounded memory growth in the ECH transcript buffer, Moderate).
+- OpenSSL's [17 Nov 2026 advisory](https://openssl-library.org/news/secadv/20261117.txt) credits Filipe Casal (Trail of Bits) "in collaboration with OpenAI" for CVE-2026-107493 (Low).
+- This shows vendors now name AI scanning services and AI-lab collaborations in advisories, alongside the named human researchers noted above.
