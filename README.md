@@ -1,51 +1,75 @@
 # AI vs. Cryptography: Threats, Hype, and Good Practices (Dec 2025 - Dec 2026)
 
-A curated review of recently published research and articles on how new large language models (LLMs) and other AI/deep-learning techniques affect the security of encryption algorithms and cryptographic implementations.
+A curated, maintained knowledge base of recently published research and articles on how new large language models (LLMs) and other AI/deep-learning techniques affect the security of encryption algorithms and cryptographic implementations.
 
-**Compiled:** 9 December 2026. **Window:** roughly December 2025 to December 2026, plus a few slightly older items marked as context.
+**Compiled:** 9 December 2026. **Window:** roughly December 2025 to December 2026, plus a few slightly older items marked as context. **Restructured as a knowledge base:** 10 December 2026.
 
-## TL;DR
+## Start here
 
-- **No published work shows AI breaking full-strength AES, ChaCha20, RSA-2048, ECC, ML-KEM or ML-DSA mathematically.** The strongest LLM cryptanalysis result (CryptanalysisBench, July 2026) breaks weak, eliminated or scaled-down designs, and finds some new design flaws, but leaves the production ciphers standing.
-- **The real, current risk is at the implementation layer:** AI is now finding bugs in crypto libraries (all 12 CVEs in OpenSSL's January 2026 release were reported by AISLE's AI system, including earlier a timing side channel in SM2), and frontier models (Claude Mythos Preview) find and exploit zero-days at scale.
-- **Deep learning makes physical side-channel attacks on post-quantum crypto much cheaper:** single-trace or few-trace recovery against *unprotected* ML-KEM / Kyber on Cortex-M4 microcontrollers.
-- **AI-written crypto code is often insecure:** nonce reuse, hardcoded keys, static IVs, weak KDFs. "Write it securely" prompts do not fix this reliably.
-- **Patch gaps are shrinking:** frontier models turn published patches into working exploits in a fraction of the time it used to take.
+| File | What it holds |
+|---|---|
+| [README.md](README.md) | This index: the five-layer taxonomy, the Concerns vs. bluffs summary, and the update procedure |
+| [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | Distilled findings per layer with sources, plus the original overview (TL;DR, research landscape, full key-papers table, good practices, methodology) |
+| [WATCHLIST.md](WATCHLIST.md) | Dated log of new papers and news found by the research check, waiting to be triaged |
+| [papers/](papers/) | The eighteen individual summaries, in one subfolder per layer |
+| [scripts/](scripts/) | `check-new-research.ps1` (Windows PowerShell, no API keys), a bash equivalent, and the arXiv query list |
 
-## Research landscape
+## Taxonomy: five layers
 
-| Theme | What AI changes | Threat today |
-|---|---|---|
-| LLM cryptanalysis of algorithms | Can break weak or known-broken schemes, sometimes finds new flaws; not production ciphers | Medium (rising) |
-| AI vulnerability discovery in crypto libraries / TLS stacks | Finds memory-safety bugs and timing leaks at scale, faster than humans | High |
-| Exploit development / N-day patch diffing | Shrinks time from patch to working exploit | High |
-| Deep-learning side-channel analysis (embedded PQC, AES) | Far fewer traces; no leakage model needed; cross-device transfer | Medium (needs physical access) |
-| AI-generated crypto code | Introduces classic crypto misuse | High (very common) |
-| ML attacks on LWE math | Only works on sparse / toy secrets | Low |
-| "AI/quantum breaks RSA" headlines | Toy-sized results presented as breaks | Low (hype) |
+All eighteen summaries are filed by the layer where the risk (or the defence) lives. The rule of thumb: the real concerns are about how crypto is implemented and deployed, and the bluffs are "AI broke the algorithm" headlines.
 
-## Key papers and articles (18)
+| Layer | Folder | Papers | Verdict |
+|---|---|---|---|
+| 1. Algorithm-breaking claims | [papers/1-algorithm-breaking-claims/](papers/1-algorithm-breaking-claims/) | 4, 15, 16 | Bluff or negligible for production crypto |
+| 2. Implementation and memory-safety bugs | [papers/2-implementation-memory-safety/](papers/2-implementation-memory-safety/) | 1, 2, 3, 5 | Real, high risk |
+| 3. Side-channel and physical attacks on post-quantum crypto | [papers/3-pqc-side-channels/](papers/3-pqc-side-channels/) | 8, 9, 10, 11 | Real, needs physical access and unprotected code |
+| 4. AI-written crypto code flaws | [papers/4-ai-written-crypto-flaws/](papers/4-ai-written-crypto-flaws/) | 13, 14 | Real, common risk |
+| 5. Defender-side mitigations | [papers/5-defender-mitigations/](papers/5-defender-mitigations/) | 6, 7, 12, 17, 18 | Defences |
 
-| # | Title | Authors / org | Date | Category | Threat | Summary |
-|---|---|---|---|---|---|---|
-| 1 | [Evaluating and mitigating the growing risk of LLM-discovered 0-days](https://www.anthropic.com/research/zero-days) | Nicholas Carlini, Keane Lucas, Evyatar Ben Asher, Newton Che... | 2026-02-05 | AI vulnerability discovery | High | [summary](papers/01-anthropic-llm-discovered-0days.md) |
-| 2 | [Claude Mythos Preview's cybersecurity capabilities (+ CVD dashboard)](https://www.anthropic.com/research/mythos-preview) | Anthropic Frontier Red Team | 2026-04-07 | AI vulnerability discovery & exploitation | High | [summary](papers/02-anthropic-mythos-preview-cyber.md) |
-| 3 | [Measuring LLMs' impact on N-day exploits](https://www.anthropic.com/research/n-days) | Winnie Xiao, Tim Abbott, Nicholas Carlini, Newton Cheng, Dav... | 2026-06-08 | Patch-diffing / exploit speed | High | [summary](papers/03-anthropic-n-day-exploits.md) |
-| 4 | [CryptanalysisBench: Can LLMs do Cryptanalysis?](https://arxiv.org/abs/2607.18538) | Lukas Fluri, Avital Shafran | 2026-07-20 | LLM-driven cryptanalysis | Medium | [summary](papers/04-cryptanalysisbench.md) |
-| 5 | [AISLE Discovered 12 out of 12 OpenSSL Vulnerabilities](https://aisle.com/blog/aisle-discovered-12-out-of-12-openssl-vulnerabilities) | AISLE | 2026-01-27 | AI bugs in crypto libraries | High | [summary](papers/05-aisle-openssl-zero-days.md) |
-| 6 | [Introducing Aardvark: OpenAI's agentic security researcher (now Codex Security)](https://openai.com/index/introducing-aardvark/) | OpenAI | 2025-10-30 | AI vulnerability discovery (defensive tool) | Medium | [summary](papers/06-openai-aardvark.md) |
-| 7 | [Introducing CodeMender: an AI agent for code security (with Big Sleep context)](https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/) | Google DeepMind; Google Project Zero | 2025-10-06 | AI vulnerability discovery & auto-patching | Medium | [summary](papers/07-google-codemender-bigsleep.md) |
-| 8 | [Deep Learning Based Side-Channel Attack on Polynomial Multiplication in Post-Quantum Cryptography](https://doi.org/10.1145/3807506) | Yuxuan Meng, Baosheng Wang, Qianqian Xing, Xiaofeng Wang, Da... | 2026 | AI side-channel analysis (PQC) | Medium | [summary](papers/08-meng-dl-sca-polymul-pqc.md) |
-| 9 | [Non-Profiled Deep Learning Side-Channel Attacks on ML-KEM (Part 2)](https://donjon.ledger.com/blog/non-profiled-deep-learning-sca-ml-kem/) | Karim M. Abdellatif, Alain Magazin | 2026-06-11 | AI side-channel analysis (PQC) | Medium | [summary](papers/09-ledger-donjon-nonprofiled-dl-mlkem.md) |
-| 10 | [Deep-learning side-channel analysis of embedded ML-KEM: Single-trace message recovery, cross-device generalization, and frequency-band leakage characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC13734496/) | Chung-Wei Kuo, Yu-I Hung, Kai-Lun Lin | 2026-11-04 | AI side-channel analysis (PQC) | Medium | [summary](papers/10-kuo-plosone-single-trace-mlkem.md) |
-| 11 | [Breaking ML-KEM's Message Decoding with Deep Learning Based Side Channel Analysis](https://doi.org/10.1109/(isctrkiye)72907.2026.11779150) | Furkan Duran, Nihan Çaydaş, Kerem Numan Çakir, Zeynel Bozkur... | 2026-10 | AI side-channel analysis (PQC) | Medium | [summary](papers/11-duran-isct-mlkem-message-decoding.md) |
-| 12 | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) | Fredrik Dahlgren | 2026-09-18 | AI-assisted crypto auditing | Medium | [summary](papers/12-trailofbits-miden-ai-audit.md) |
-| 13 | [An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code](https://arxiv.org/abs/2604.27001) | Mohamed Elsayed, Kenneth Fulton, Jeong Yang | 2026 | AI-introduced crypto weaknesses | High | [summary](papers/13-elsayed-llm-crypto-rust.md) |
-| 14 | [CIPHER: Cryptographic Insecurity Profiling via Hybrid Evaluation of Responses](https://arxiv.org/abs/2602.01438) | Max Manolov, Tony Gao, Siddharth Shukla, Cheng-Ting Chou, Ry... | 2026 | AI-introduced crypto weaknesses | Medium | [summary](papers/14-cipher-benchmark.md) |
-| 15 | [Benchmarking Attacks on Learning with Errors](https://arxiv.org/abs/2408.00882) | Emily Wenger, Eshika Saxena, Mohamed Malhou, Ellie Thieu, Kr... | arXiv | ML-assisted lattice cryptanalysis | Low | [summary](papers/15-meta-salsa-lwe-benchmark.md) |
-| 16 | ['Chinese researchers break RSA with a D-Wave quantum computer' (hype case study)](https://arstechnica.com/information-technology/2024/10/the-sad-bizarre-tale-of-hype-fueling-fears-that-modern-cryptography-is-dead/) | Wang Chao et al. | 2024-10 | Bluff / hype | Low | [summary](papers/16-dwave-rsa-hype.md) |
-| 17 | [Introducing constant-time support for LLVM to protect cryptographic code](https://blog.trailofbits.com/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/) | Julius Alexandre | 2025-12-02 | Mitigation | n/a (defence) | [summary](papers/17-trailofbits-llvm-constant-time.md) |
-| 18 | [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) | NIST | 2026-10-27 | Mitigation / policy | n/a (defence) | [summary](papers/18-nist-ir-8547.md) |
+### Layer 1: Algorithm-breaking claims (bluff or negligible)
+
+| # | Title | Date | Threat | Tag | Summary |
+|---|---|---|---|---|---|
+| 4 | [CryptanalysisBench: Can LLMs do Cryptanalysis?](https://arxiv.org/abs/2607.18538) | 2026-07-20 | Medium | Real for weak designs; bluff as "AI breaks encryption" | [04](papers/1-algorithm-breaking-claims/04-cryptanalysisbench.md) |
+| 15 | [Benchmarking Attacks on Learning with Errors](https://arxiv.org/abs/2408.00882) | arXiv 2024-08-01; IEEE S&P 2025 | Low | Bluff | [15](papers/1-algorithm-breaking-claims/15-meta-salsa-lwe-benchmark.md) |
+| 16 | ['Chinese researchers break RSA with a D-Wave quantum computer' (hype case study)](https://arstechnica.com/information-technology/2024/10/the-sad-bizarre-tale-of-hype-fueling-fears-that-modern-cryptography-is-dead/) | 2024-10 | Low | Bluff | [16](papers/1-algorithm-breaking-claims/16-dwave-rsa-hype.md) |
+
+### Layer 2: Implementation and memory-safety bugs (real, high risk)
+
+| # | Title | Date | Threat | Tag | Summary |
+|---|---|---|---|---|---|
+| 1 | [Evaluating and mitigating the growing risk of LLM-discovered 0-days](https://www.anthropic.com/research/zero-days) | 2026-02-05 | High | Concern | [01](papers/2-implementation-memory-safety/01-anthropic-llm-discovered-0days.md) |
+| 2 | [Claude Mythos Preview's cybersecurity capabilities (+ CVD dashboard)](https://www.anthropic.com/research/mythos-preview) | 2026-04-07 | High | Concern | [02](papers/2-implementation-memory-safety/02-anthropic-mythos-preview-cyber.md) |
+| 3 | [Measuring LLMs' impact on N-day exploits](https://www.anthropic.com/research/n-days) | 2026-06-08 | High | Concern | [03](papers/2-implementation-memory-safety/03-anthropic-n-day-exploits.md) |
+| 5 | [AISLE Discovered 12 out of 12 OpenSSL Vulnerabilities](https://aisle.com/blog/aisle-discovered-12-out-of-12-openssl-vulnerabilities) | 2026-01-27 | High | Concern | [05](papers/2-implementation-memory-safety/05-aisle-openssl-zero-days.md) |
+
+### Layer 3: Side-channel and physical attacks on post-quantum crypto
+
+| # | Title | Date | Threat | Tag | Summary |
+|---|---|---|---|---|---|
+| 8 | [Deep Learning Based Side-Channel Attack on Polynomial Multiplication in Post-Quantum Cryptography](https://doi.org/10.1145/3807506) | 2026 | Medium | Concern (embedded); bluff as "Kyber is broken" | [08](papers/3-pqc-side-channels/08-meng-dl-sca-polymul-pqc.md) |
+| 9 | [Non-Profiled Deep Learning Side-Channel Attacks on ML-KEM (Part 2)](https://donjon.ledger.com/blog/non-profiled-deep-learning-sca-ml-kem/) | 2026-06-11 | Medium | Concern | [09](papers/3-pqc-side-channels/09-ledger-donjon-nonprofiled-dl-mlkem.md) |
+| 10 | [Deep-learning side-channel analysis of embedded ML-KEM: Single-trace message recovery, cross-device generalization, and frequency-band leakage characterization](https://pmc.ncbi.nlm.nih.gov/articles/PMC13734496/) | 2026-11-04 | Medium | Concern, wrapped in hype | [10](papers/3-pqc-side-channels/10-kuo-plosone-single-trace-mlkem.md) |
+| 11 | [Breaking ML-KEM's Message Decoding with Deep Learning Based Side Channel Analysis](https://doi.org/10.1109/(isctrkiye)72907.2026.11779150) | 2026-10 | Medium | Concern (unmasked hardware only) | [11](papers/3-pqc-side-channels/11-duran-isct-mlkem-message-decoding.md) |
+
+### Layer 4: AI-written crypto code flaws (real, common risk)
+
+| # | Title | Date | Threat | Tag | Summary |
+|---|---|---|---|---|---|
+| 13 | [An Empirical Security Evaluation of LLM-Generated Cryptographic Rust Code](https://arxiv.org/abs/2604.27001) | 2026 | High | Top concern | [13](papers/4-ai-written-crypto-flaws/13-elsayed-llm-crypto-rust.md) |
+| 14 | [CIPHER: Cryptographic Insecurity Profiling via Hybrid Evaluation of Responses](https://arxiv.org/abs/2602.01438) | 2026 | Medium | Concern | [14](papers/4-ai-written-crypto-flaws/14-cipher-benchmark.md) |
+
+### Layer 5: Defender-side mitigations
+
+| # | Title | Date | Threat | Tag | Summary |
+|---|---|---|---|---|---|
+| 6 | [Introducing Aardvark: OpenAI's agentic security researcher (now Codex Security)](https://openai.com/index/introducing-aardvark/) | 2025-10-30 | Medium | Mitigation (dual-use) | [06](papers/5-defender-mitigations/06-openai-aardvark.md) |
+| 7 | [Introducing CodeMender: an AI agent for code security (with Big Sleep context)](https://deepmind.google/blog/introducing-codemender-an-ai-agent-for-code-security/) | 2025-10-06 | Medium | Mitigation | [07](papers/5-defender-mitigations/07-google-codemender-bigsleep.md) |
+| 12 | [Auditing in the age of (good enough) AI](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/) | 2026-09-18 | Medium | Mitigation, and a concern | [12](papers/5-defender-mitigations/12-trailofbits-miden-ai-audit.md) |
+| 17 | [Introducing constant-time support for LLVM to protect cryptographic code](https://blog.trailofbits.com/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/) | 2025-12-02 | n/a (defence) | Mitigation | [17](papers/5-defender-mitigations/17-trailofbits-llvm-constant-time.md) |
+| 18 | [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) | 2026-10-27 | n/a (defence) | Mitigation / policy anchor | [18](papers/5-defender-mitigations/18-nist-ir-8547.md) |
+
+Distilled findings for each layer, with sources, are in [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md#findings-by-layer).
 
 ## Concerns vs. bluffs
 
@@ -63,25 +87,54 @@ A curated review of recently published research and articles on how new large la
 4. **"Single-trace attacks break ML-KEM."** Only against *unmasked* embedded implementations, by an attacker with physical access to the device. They break the implementation, not the algorithm.
 5. **"An AI found 12/12 bugs" vs. official credit.** The results are real, but OpenSSL credits named human researchers, most of the bugs were Low severity, and one was co-found by an outside human. Read vendor claims together with the advisories.
 
-## Good practices
+## Good practices (short)
 
-1. **Use vetted, standard primitives and libraries.** Use AES-GCM, ChaCha20-Poly1305, ML-KEM, ML-DSA and SLH-DSA from maintained libraries (OpenSSL, BoringSSL, libsodium, RustCrypto, AWS-LC). Avoid custom or niche designs. AI breaks those first (CryptanalysisBench).
-2. **Patch fast.** Treat crypto-library security releases as urgent, because AI shrinks the patch gap (Anthropic N-days; AISLE/OpenSSL).
-3. **Write constant-time code and verify it.** Use compiler-enforced constant-time selection (Trail of Bits `__builtin_ct_select`), plus dudect, ct-verif or Timecop testing, and constant-time comparisons for MACs/tags.
-4. **Harden embedded and PQC implementations against side channels.** Use masking, shuffling and desynchronisation, and condition the power/EM acquisition path. Never ship unprotected reference code on devices an attacker can touch (TECS 2026, Ledger Donjon, PLOS ONE 2026, ISCTürkiye 2026).
-5. **Migrate to PQC with hybrids and crypto agility.** Inventory your crypto. Move key establishment to ML-KEM first (hybrid with X25519/ECDH) because of harvest-now-decrypt-later, then move signatures. NIST IR 8547 deprecates RSA/ECC after 2030 and disallows them after 2035.
-6. **Use AI defensively, and before attackers do.** Run AI-assisted auditing (Claude, Codex Security/Aardvark, CodeMender, AISLE-style pipelines) together with fuzzing. Have humans validate findings and patches.
-7. **Never trust AI-generated crypto code by default.** Use misuse-resistant APIs, crypto-specific static analysis (general tools like CodeQL missed most issues) and expert review. Watch for nonce reuse, static IVs, hardcoded keys and weak KDFs.
-8. **Manage keys properly.** Use HSMs/KMS, rotate keys, never hardcode secrets, and validate all untrusted inputs (CMS/PKCS#12 parsing bugs, the under-constrained prover input in Trail of Bits' Miden audit).
-9. **Use formal methods where it matters.** AI makes Lean/formal proofs and custom static analysers cheap enough to use routinely (Trail of Bits Miden audit: 95 machine-checked proofs).
+The full list is in [KNOWLEDGE_BASE.md: Good practices](KNOWLEDGE_BASE.md#good-practices). In brief:
 
-## Methodology
+1. Use vetted, standard primitives and maintained crypto libraries; avoid custom designs.
+2. Patch crypto libraries fast, because AI shrinks the patch gap.
+3. Write and verify constant-time code, and harden embedded PQC against side channels (masking, shuffling).
+4. Migrate to post-quantum crypto with hybrids and crypto agility (NIST IR 8547).
+5. Use AI defensively, and never trust AI-generated crypto code without crypto-specific analysis and expert review.
 
-- Sources were found by web search and checked by opening each primary page (vendor blog, arXiv abstract, DOI/Crossref metadata, PMC). Titles, authors, dates and numbers come from those pages.
-- Priority sources: Anthropic, OpenAI, Google DeepMind / Project Zero, peer-reviewed venues (ACM TECS, PLOS ONE, IEEE ISCTürkiye, IEEE S&P), arXiv preprints, and security vendors (Trail of Bits, Ledger Donjon, AISLE).
-- Excluded: a Zenodo preprint ("Deep Learning Side-Channel Attacks on NIST-Standardised Post-Quantum Cryptography: A Systematic Cross-Scheme Evaluation...", doi:10.5281/zenodo.24581142). It claims single-trace key recovery on unprotected ML-KEM, but it is not peer reviewed and its metadata could not be verified.
-- Threat levels are the author's judgement for a typical organisation: **High** = practical and remote/at scale now; **Medium** = practical but needs physical access, weak primitives, or specific conditions; **Low** = theoretical, toy-scale or hype.
-- This is a snapshot as of 9 December 2026. The field is moving fast.
+## Update procedure
+
+Keep the paper numbers stable: never renumber an existing summary, and give each new paper the next free number (19, 20, ...). Use dates in `YYYY-MM-DD` format.
+
+### A. Add a new paper
+
+1. **Create the summary file** in the layer subfolder: `papers/<layer-folder>/NN-short-slug.md`. Use the same layout as the existing summaries: a title heading; metadata bullets (Authors / org, Date, Venue, Link, Also, Category); then `## Core claims`, `## What is real`, `## What is overstated / caveats`, `## Realistic threat level` and `## Mitigations cited`.
+2. **Record the five fields** for the paper: **date**, **title**, **layer** (1-5), **one-line finding**, and the **concern-or-bluff tag** (`Concern`, `Bluff`, `Concern (with caveat)`, `Mitigation`, or `Context`).
+3. **Update the index (this README):** add a row to the paper's layer table in [Taxonomy: five layers](#taxonomy-five-layers) with #, title (linked to the source), date, threat level, tag and the summary link.
+4. **Update the knowledge base:** add the paper to its layer in [KNOWLEDGE_BASE.md: Findings by layer](KNOWLEDGE_BASE.md#findings-by-layer) (one or two sentences plus the source link), and add a row to the full key-papers table there, under [Appendix A](KNOWLEDGE_BASE.md#appendix-a-original-overview-snapshot-9-december-2026), incrementing the count in that table's heading.
+5. **If it changes the overall picture,** adjust the [Concerns vs. bluffs](#concerns-vs-bluffs) section above (and the TL;DR in the appendix) and note the change in the watchlist log.
+6. **If the paper came from [WATCHLIST.md](WATCHLIST.md),** set that row's status to `added (#NN)`.
+
+### B. Log watchlist items
+
+- **Automatically:** run the research check from the repo root (see [scripts/README.md](scripts/README.md)):
+  ```powershell
+  pwsh -File scripts/check-new-research.ps1 -Days 30 -DryRun   # preview only
+  pwsh -File scripts/check-new-research.ps1 -Days 30           # append candidates to WATCHLIST.md
+  ```
+  It queries the arXiv API for every line in [scripts/queries.txt](scripts/queries.txt), keeps only papers from the last `-Days` days, skips links already in `WATCHLIST.md` or `README.md`, and appends a `### YYYY-MM-DD` section of candidate rows with status `to triage`.
+- **Manually (vendor blogs and news):** run the web-search queries listed in [WATCHLIST.md: Manual web-search queries](WATCHLIST.md#manual-web-search-queries) and add rows to the same table format: `| Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |`.
+- **Triage:** for each `to triage` row, open the source, then set the status to `added (#NN)`, `duplicate`, `not relevant` or `watch`. Only `added` rows become summary files (procedure A).
+
+### C. Refresh the index
+
+1. Make sure every file under `papers/` has a row in its layer table here, and that every row's summary link points to an existing file.
+2. Check that every relative link in the root Markdown files resolves (relative links only; external `http(s)` links are skipped):
+   ```bash
+   for f in README.md KNOWLEDGE_BASE.md WATCHLIST.md scripts/README.md; do
+     grep -oE '\]\([^)h#][^)]*\)' "$f" | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' | while read -r l; do
+       [ -e "$l" ] || echo "broken in $f: $l"
+     done
+   done
+   ```
+   No output means all relative links resolve.
+3. Update the counts in the layer table of the taxonomy if papers were added.
+4. Commit with a clear message, for example `KB update 2026-12-17: add #19 (layer 3), triage watchlist`.
 
 ## License
 
