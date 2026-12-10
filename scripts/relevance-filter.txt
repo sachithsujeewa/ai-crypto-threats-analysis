@@ -1,0 +1,86 @@
+# Relevance filter for scripts/daily_update.ps1
+# An item is kept only if its title + summary/abstract contains
+#   at least one term from [ai]  AND  at least one term from [crypto].
+# Matching is case-insensitive and whole-word ("AI" does not match "said").
+# A term written between slashes is a regular expression, e.g. /cryptanaly[sz]/
+# Note: plain "signature" is deliberately not listed, because "pattern signature" in
+# intrusion-detection abstracts caused false positives; "digital signature" is matched instead.
+# Lines starting with # and blank lines are ignored.
+
+[ai]
+AI
+A.I.
+artificial intelligence
+LLM
+LLMs
+large language model
+large language models
+language model
+language models
+machine learning
+deep learning
+neural network
+neural networks
+generative AI
+foundation model
+foundation models
+agentic
+AI agent
+AI agents
+Claude
+GPT
+Gemini
+transformer
+
+[crypto]
+cryptanalysis
+/cryptanaly[sz]/
+cryptography
+cryptographic
+crypto
+cipher
+ciphers
+encryption
+encrypted
+decrypt
+decryption
+side-channel
+side channel
+sidechannel
+ML-KEM
+Kyber
+ML-DSA
+Dilithium
+post-quantum
+post quantum
+PQC
+lattice
+LWE
+RSA
+ECC
+ECDSA
+AES
+TLS
+SSL
+OpenSSL
+BoringSSL
+nonce
+IV
+key derivation
+KDF
+constant-time
+constant time
+/digital signatures?/
+key exchange
+vulnerability
+vulnerabilities
+zero-day
+zero-days
+0-day
+exploit
+exploits
+
+# Scope notes:
+# - "vulnerability", "zero-day" and "exploit" are included as requested, so AI-security papers that are
+#   not about cryptography can match. Candidates are marked "to triage" for a human to judge.
+# - The Register: only the headline and standfirst are checked, not the full article text.

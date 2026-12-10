@@ -7,6 +7,8 @@ Tools for checking for new AI-and-cryptography research and logging candidates i
 | [check-new-research.ps1](check-new-research.ps1) | Windows PowerShell 5.1+ / PowerShell 7. Queries the public arXiv API, filters by date, skips known links, appends a dated `to triage` section to `WATCHLIST.md`. No API keys. |
 | [check-new-research.sh](check-new-research.sh) | Optional bash equivalent (needs `bash`, `curl`, `python3`). Same queries, filters and output format. |
 | [queries.txt](queries.txt) | The arXiv search queries, one per line. `#` starts a comment. |
+| [daily_update.ps1](daily_update.ps1) | Daily scheduled update: five sources (arXiv cs.CR, IACR ePrint, Trail of Bits, The Register, Anthropic red team), relevance filter, WATCHLIST.md, daily summaries in `logs/`, commit and push every day. |
+| [relevance-filter.txt](relevance-filter.txt) | Keyword filter for the daily update: at least one `[ai]` term and one `[crypto]` term. |
 
 ## PowerShell usage
 
@@ -55,3 +57,7 @@ scripts/check-new-research.sh --days 30
 ## Manual checks
 
 Vendor blogs (Anthropic, OpenAI, Google DeepMind, Trail of Bits, AISLE, Ledger Donjon, NIST) are not on arXiv. Use the manual web-search queries in [WATCHLIST.md](../WATCHLIST.md#manual-web-search-queries).
+
+## Daily scheduled update
+
+See [README.md: D. Daily automated update](../README.md#d-daily-automated-update) for what `daily_update.ps1` does, how to run it manually, and how to enable, disable, reschedule or delete the scheduled task "AI Crypto Threats Daily Update".
