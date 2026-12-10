@@ -12,7 +12,8 @@ A curated, maintained knowledge base of recently published research and articles
 | [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md) | Distilled findings per layer with sources, plus the original overview (TL;DR, research landscape, full key-papers table, good practices, methodology) |
 | [WATCHLIST.md](WATCHLIST.md) | Dated log of new papers and news found by the research check, waiting to be triaged |
 | [papers/](papers/) | The eighteen individual summaries, in one subfolder per layer |
-| [scripts/](scripts/) | `check-new-research.ps1` (Windows PowerShell, no API keys), a bash equivalent, and the arXiv query list |
+| [scripts/](scripts/) | `check-new-research.ps1` (Windows PowerShell, no API keys), a bash equivalent, the arXiv query list, and `daily_update.ps1` (daily scheduled update) |
+| [logs/](logs/) | Daily summaries from the scheduled update (`daily-summary-latest.md`, `daily-summaries.md`) |
 
 ## Taxonomy: five layers
 
@@ -135,6 +136,45 @@ Keep the paper numbers stable: never renumber an existing summary, and give each
    No output means all relative links resolve.
 3. Update the counts in the layer table of the taxonomy if papers were added.
 4. Commit with a clear message, for example `KB update 2026-12-17: add #19 (layer 3), triage watchlist`.
+
+### D. Daily automated update
+
+`scripts/daily_update.ps1` runs every day at **07:00 local time (Asia/Colombo)** on the work PC as the Windows scheduled task **"AI Crypto Threats Daily Update"**. It is fully non-interactive and uses the existing GitHub credential helper / GitHub CLI sign-in.
+
+What one run does:
+
+1. `cd` to `C:\Learn\research\ai-crypto-threats-analysis` and runs `git pull --ff-only`.
+2. Collects items from the last 24 hours (`-Hours` changes the window) from five sources:
+   - **arXiv cs.CR**: the export.arxiv.org API, with each query in [scripts/queries.txt](scripts/queries.txt) restricted to `cat:cs.CR`.
+   - **IACR ePrint**: https://eprint.iacr.org/rss/rss.xml
+   - **Trail of Bits blog**: https://blog.trailofbits.com/feed/
+   - **The Register security**: https://www.theregister.com/security/headlines.atom
+   - **Anthropic Frontier Red Team**: https://red.anthropic.com/ (no RSS feed, so it reads the post cards from the page; if the layout changes it fails gracefully).
+3. Keeps only relevant items with the keyword filter in [scripts/relevance-filter.txt](scripts/relevance-filter.txt): the title plus summary must contain **at least one AI term** (AI, LLM, large language model, machine learning, deep learning, Claude, ...) **and at least one crypto/security term** (cryptanalysis, side-channel, ML-KEM, Kyber, OpenSSL, TLS, encryption, nonce, constant-time, vulnerability, ...). It skips links already in `WATCHLIST.md`, `README.md` or `papers/`.
+4. Appends new items to [WATCHLIST.md](WATCHLIST.md) under a `### YYYY-MM-DD (daily update, last 24 h)` heading, with date, title, link, a proposed layer from a keyword heuristic, a one-line finding (first sentence of the abstract or summary), tag `concern?/bluff? (to triage)` and status `to triage`.
+5. Writes a summary under 150 words to `logs/daily-summary-latest.md` and appends it to `logs/daily-summaries.md` (what was new, or "Nothing new found", plus the status of each source). Run transcripts go to `logs/runs/`, which is gitignored; the summaries in `logs/` are committed.
+6. **Commits and pushes every day, without exception**, even with zero new findings. The commit message is `daily refresh: N new items (YYYY-MM-DD)`, or `daily refresh: no new items (YYYY-MM-DD)` when nothing was found (`git commit --allow-empty` is the fallback). If a source fails, it still commits and the summary names the failed source(s). The push is skipped only if git or the network itself fails, and that is logged (exit code 1).
+7. Does **not** change the layer paper counts in the index automatically; update those by hand when a watchlist item becomes a summary (procedure A).
+
+Run it manually:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Learn\research\ai-crypto-threats-analysis\scripts\daily_update.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Learn\research\ai-crypto-threats-analysis\scripts\daily_update.ps1 -Hours 72      # wider window
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Learn\research\ai-crypto-threats-analysis\scripts\daily_update.ps1 -NoPush     # commit locally, no push
+```
+
+Manage the scheduled task (PowerShell, no admin needed):
+
+```powershell
+Start-ScheduledTask      -TaskName "AI Crypto Threats Daily Update"   # run now
+Get-ScheduledTask        -TaskName "AI Crypto Threats Daily Update"   # state
+Get-ScheduledTaskInfo    -TaskName "AI Crypto Threats Daily Update"   # last run time/result, next run time
+Enable-ScheduledTask     -TaskName "AI Crypto Threats Daily Update"
+Disable-ScheduledTask    -TaskName "AI Crypto Threats Daily Update"
+Set-ScheduledTask        -TaskName "AI Crypto Threats Daily Update" -Trigger (New-ScheduledTaskTrigger -Daily -At 08:30)   # change the time
+Unregister-ScheduledTask -TaskName "AI Crypto Threats Daily Update" -Confirm:$false   # delete
+```
 
 ## License
 
