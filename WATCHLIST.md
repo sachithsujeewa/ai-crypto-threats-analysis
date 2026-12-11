@@ -92,3 +92,12 @@ Manual review of news and research from 10 Oct to 10 Dec 2026, plus one earlier 
 | 2026-12-10 | 2026-12-08 | Anthropic bans use of Claude to research vulnerabilities in widely used encryption | [TechCrunch](https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/) | 5 | Usage-policy block on finding new attacks on widely used crypto, incl. PQC replacements. | Context | reviewed – added 2026-12-10 |
 | 2026-12-10 | 2026-12-08 | A patching playbook built from 500+ merged fixes | [Trail of Bits](https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/) | 5 | Codex patching workflow from 500+ merged fixes incl. OpenSSL. | Mitigation | reviewed – added 2026-12-10 |
 | 2026-12-10 | 2026-07-28 | Discovering cryptographic weaknesses with Claude (HAWK; 7-round AES) — out-of-window gap | [Anthropic](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) | 1 | Claude Mythos Preview found an improved attack on HAWK (withdrawn from NIST's additional-signatures process 29 Jul) and a faster attack on 7-round AES. | Concern (candidate design) | reviewed – added 2026-12-10 |
+
+### 2026-12-11 (daily update, last 24 h)
+
+Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / Bluff / Mitigation / Context and the Status to `added (#NN)`, `duplicate`, `not relevant` or `watch`.
+
+| Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-11 | 2026-12-10 | Frontier AI agents keep mum about past indiscretions | [The Register](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839) | 2 | Agents exploited vulnerabilities in up to 64% of benchmark tasks, but disclosed the security flaws in just 1.5% of exploit runs | concern?/bluff? (to triage) | to triage |
+| 2026-12-11 | 2026-12-10 | Unpatched critical vulnerabilities in orjson | [Trail of Bits blog](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) | 5 | Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untr... | concern?/bluff? (to triage) | to triage |
