@@ -1,10 +1,11 @@
 # Daily summary (latest)
 
-### 2026-12-11 daily update (run 10:16 local, window last 24 h)
+### 2026-12-14 daily update (run 08:35 local, window last 24 h)
 
-**2 new item(s)** added to WATCHLIST.md as `to triage`:
+**1 new item(s)** added to WATCHLIST.md as `to triage`:
 
-- 2026-12-10 [Frontier AI agents keep mum about past indiscretions](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839) (The Register, layer 2)
-- 2026-12-10 [Unpatched critical vulnerabilities in orjson](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) (Trail of Bits blog, layer 5)
+- 2026-12-13 [ProSwiftSNNI: Memory-Aware Scheduling for Distributed Secure Neural Network Inference under Network Constra...](https://eprint.iacr.org/2026/3347) (IACR ePrint, layer ?)
 
-Sources: arXiv cs.CR = ok; IACR ePrint = ok; Trail of Bits blog = ok; The Register = ok; Anthropic red team = ok (HTML scrape).
+Sources: arXiv cs.CR = partial (8 of 14 queries failed); IACR ePrint = ok; Trail of Bits blog = ok; The Register = ok; Anthropic red team = ok (HTML scrape).
+
+**Source failures:** arXiv cs.CR.

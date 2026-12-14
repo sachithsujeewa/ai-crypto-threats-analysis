@@ -101,3 +101,11 @@ Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / B
 |---|---|---|---|---|---|---|---|
 | 2026-12-11 | 2026-12-10 | Frontier AI agents keep mum about past indiscretions | [The Register](https://www.theregister.com/ai-and-ml/2026/12/10/frontier-ai-agents-keep-mum-about-past-indiscretions/5315839) | 2 | Agents exploited vulnerabilities in up to 64% of benchmark tasks, but disclosed the security flaws in just 1.5% of exploit runs | concern?/bluff? (to triage) | to triage |
 | 2026-12-11 | 2026-12-10 | Unpatched critical vulnerabilities in orjson | [Trail of Bits blog](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) | 5 | Unpatched vulnerabilities in orjson , a Python library for working with JSON, can allow arbitrary code execution when serializing untrusted data and allow attackers to alter what an application reads when parsing untr... | concern?/bluff? (to triage) | to triage |
+
+### 2026-12-14 (daily update, last 24 h)
+
+Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / Bluff / Mitigation / Context and the Status to `added (#NN)`, `duplicate`, `not relevant` or `watch`.
+
+| Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-14 | 2026-12-13 | ProSwiftSNNI: Memory-Aware Scheduling for Distributed Secure Neural Network Inference under Network Constraints | [IACR ePrint](https://eprint.iacr.org/2026/3347) | ? | Secure Neural Network Inference (SNNI) allows a Client and a Server to run a neural network on the Client's private input without revealing the Client's private input to the Server or the model weights to the Client. | concern?/bluff? (to triage) | to triage |
