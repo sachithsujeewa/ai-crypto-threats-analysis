@@ -109,3 +109,11 @@ Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / B
 | Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
 |---|---|---|---|---|---|---|---|
 | 2026-12-14 | 2026-12-13 | ProSwiftSNNI: Memory-Aware Scheduling for Distributed Secure Neural Network Inference under Network Constraints | [IACR ePrint](https://eprint.iacr.org/2026/3347) | ? | Secure Neural Network Inference (SNNI) allows a Client and a Server to run a neural network on the Client's private input without revealing the Client's private input to the Server or the model weights to the Client. | concern?/bluff? (to triage) | to triage |
+
+### 2026-12-17 (daily update, last 24 h)
+
+Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / Bluff / Mitigation / Context and the Status to `added (#NN)`, `duplicate`, `not relevant` or `watch`.
+
+| Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-17 | 2026-12-16 | Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intelligence | [arXiv cs.CR](https://arxiv.org/abs/2612.25989) | 2 | AI-generated Cyber Threat Intelligence (CTI) reports are increasingly used in security operations but remain susceptible to fabricated vulnerability identifiers, incorrect threat actor attribution, hallucinated indica... | concern?/bluff? (to triage) | to triage |

@@ -40,3 +40,11 @@ Sources: arXiv cs.CR = partial (8 of 14 queries failed); IACR ePrint = ok; Trail
 Sources: arXiv cs.CR = FAILED; IACR ePrint = FAILED; Trail of Bits blog = FAILED; The Register = FAILED; Anthropic red team = FAILED.
 
 **Source failures:** arXiv cs.CR, IACR ePrint, Trail of Bits blog, The Register, Anthropic red team.
+
+### 2026-12-17 daily update (run 09:18 local, window last 24 h)
+
+**1 new item(s)** added to WATCHLIST.md as `to triage`:
+
+- 2026-12-16 [Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intel...](https://arxiv.org/abs/2612.25989) (arXiv cs.CR, layer 2)
+
+Sources: arXiv cs.CR = ok; IACR ePrint = ok; Trail of Bits blog = ok; The Register = ok; Anthropic red team = ok (HTML scrape).

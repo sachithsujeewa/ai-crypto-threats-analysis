@@ -1,9 +1,9 @@
 # Daily summary (latest)
 
-### 2026-12-15 daily update (run 08:55 local, window last 24 h)
+### 2026-12-17 daily update (run 09:18 local, window last 24 h)
 
-**Nothing new found.** No new relevant AI-and-cryptography items in the last 24 hours.
+**1 new item(s)** added to WATCHLIST.md as `to triage`:
 
-Sources: arXiv cs.CR = FAILED; IACR ePrint = FAILED; Trail of Bits blog = FAILED; The Register = FAILED; Anthropic red team = FAILED.
+- 2026-12-16 [Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intel...](https://arxiv.org/abs/2612.25989) (arXiv cs.CR, layer 2)
 
-**Source failures:** arXiv cs.CR, IACR ePrint, Trail of Bits blog, The Register, Anthropic red team.
+Sources: arXiv cs.CR = ok; IACR ePrint = ok; Trail of Bits blog = ok; The Register = ok; Anthropic red team = ok (HTML scrape).
