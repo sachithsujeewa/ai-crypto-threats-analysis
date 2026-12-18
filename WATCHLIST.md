@@ -117,3 +117,11 @@ Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / B
 | Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
 |---|---|---|---|---|---|---|---|
 | 2026-12-17 | 2026-12-16 | Catch the Ghost: The Analysis Integrity Framework for Multi-Layer Verification of AI-Generated Threat Intelligence | [arXiv cs.CR](https://arxiv.org/abs/2612.25989) | 2 | AI-generated Cyber Threat Intelligence (CTI) reports are increasingly used in security operations but remain susceptible to fabricated vulnerability identifiers, incorrect threat actor attribution, hallucinated indica... | concern?/bluff? (to triage) | to triage |
+
+### 2026-12-18 (daily update, last 24 h)
+
+Found by `scripts/daily_update.ps1`. Review each row, set the Tag to Concern / Bluff / Mitigation / Context and the Status to `added (#NN)`, `duplicate`, `not relevant` or `watch`.
+
+| Checked | Date | Title | Link | Proposed layer | One-line finding | Tag | Status |
+|---|---|---|---|---|---|---|---|
+| 2026-12-18 | 2026-12-18 | Spyware maker vibe coded a zero-click exploit in WeChat | [The Register](https://www.theregister.com/research/2026/12/17/spyware-maker-vibe-coded-a-zero-click-exploit-in-wechat/5317501) | 2 | 'First public signal' that spyware companies are using commercial LLMs to develop attack chains | concern?/bluff? (to triage) | to triage |
